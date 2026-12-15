@@ -10,7 +10,7 @@ Group project for ENSF 692 (Spring 2024) by Bo Zheng Ma, Rick Zhang and Warisa K
 2. Reshapes each file to a `(country, year)` index, merges them into one DataFrame, and saves it to `output/df_merged.csv`.
 3. Adds derived columns: GDP per capita, internet penetration rate, residential electricity per capita, and cell phones per capita.
 4. Prints summary statistics for the whole dataset, then asks you to choose a topic and a country: Life Quality, Economy, Energy, Technology or Digital Infrastructure.
-5. For that topic and country, prints aggregate statistics, writes a pivot table CSV and a plot to `output/`, and exports the full dataset with the added columns to `output/df_export.csv`.
+5. For that topic and country, prints aggregate statistics, writes a pivot table CSV to `output/`, offers to plot and save the figure (optional, the program asks first), and exports the full dataset with the added columns to `output/df_export.csv`.
 
 Invalid input is caught and re-prompted.
 
@@ -25,7 +25,7 @@ pip install -r requirements.txt
 python 692Project.py
 ```
 
-Run it from the repository root so the relative `src/` and `output/` paths resolve. At the first prompt choose to re-import the CSV files, or reuse the saved `output/df_merged.csv` to save time. Close each plot window to continue.
+Run it from the repository root so the relative `src/` and `output/` paths resolve. At the first prompt choose to re-import the CSV files, or reuse the saved `output/df_merged.csv` to save time. If you choose to plot, close the plot window to continue.
 
 ## Project structure
 
