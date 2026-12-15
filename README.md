@@ -1,63 +1,48 @@
-# ENSF 692 Spring 2024 - Group Project
+# Data Analysis Project
 
-# Group members: Bo Zheng Ma, Rick Zhang, Warisa Khaophong 
+A terminal application that merges ten global socio-economic and technology datasets with pandas and plots country trends with Matplotlib.
 
+Group project for ENSF 692 (Spring 2024) by Bo Zheng Ma, Rick Zhang and Warisa Khaophong. The assignment specification is in [Project README](Project%20README); the written report ([ENSF692 Report.pdf](ENSF692%20Report.pdf)) and slides ([ENSF692 Project.pptx](ENSF692%20Project.pptx)) are in this repository.
 
-## Description:
-This is my ENSF 692 group project, where myself and my teammates manipulated data using numpy and pandas to present trends in data.
+## What it does
 
-## Outline:
-* Design and document a terminal-based Python application
-* Select, import, and manipulate a set of data
-* Merge multiple datasets using Pandas
-* Use hierarchical indexing to sort and slice data
-* Process data according to user input
-* Operate on data in Pandas and NumPy
-* Display data using Matplotlib
-* <ins> Project specifications are located in Project README file. </ins>
+1. Imports ten country-by-year CSV files from `src/` (cell phones, coal consumption, electricity generation, inflation, daily income, life expectancy, internet users, population, residential electricity use, and inflation-adjusted GDP). Values written as `3.28M` or `12k` are converted to numbers.
+2. Reshapes each file to a `(country, year)` index, merges them into one DataFrame, and saves it to `output/df_merged.csv`.
+3. Adds derived columns: GDP per capita, internet penetration rate, residential electricity per capita, and cell phones per capita.
+4. Prints summary statistics for the whole dataset, then asks you to choose a topic and a country: Life Quality, Economy, Energy, Technology or Digital Infrastructure.
+5. For that topic and country, prints aggregate statistics, writes a pivot table CSV and a plot to `output/`, and exports the full dataset with the added columns to `output/df_export.csv`.
 
+Invalid input is caught and re-prompted.
 
-## Goal:
-* Our goal with this project is to create a program that imports datasets containing information of global socio-economic and technological data. We want to present the user a way of seeing such trends within select countries and allow them to perform insightful analysis.
+## Tech stack
 
+Python, pandas, NumPy, Matplotlib.
 
-## Selected datasets:
-* Number of Cellphones 
-* Total Coal Consumption 
-* ELectricity generated 
-* Inflation annual percent 
-* Daily income ($ earned/person on a daily basis)
-* Life expentancy
-* Net internet users
-* Population
-* Residential electricity use
-* Total GDP USA (Inflation adjusted)
+## Running it
 
-## How to run the program:
-* Clone the repository onto your local machine
-* Ensure that python along with pandas and matploblib are installed properly.
-    * Change working directory
-    * python 692Project.py
+```bash
+pip install -r requirements.txt
+python 692Project.py
+```
 
-# Sample Execution:
-![](/execution_sample/execution_1.PNG)
-![](/execution_sample/execution_2.PNG)
-![](/execution_sample/execution_3.PNG)
-![](/execution_sample/execution_4.PNG)
+Run it from the repository root so the relative `src/` and `output/` paths resolve. At the first prompt choose to re-import the CSV files, or reuse the saved `output/df_merged.csv` to save time. Close each plot window to continue.
 
+## Project structure
 
-## Input:
-* The program will process datasets from 'src' folder
+```
+692Project.py      main program: import, merge, user prompts, analysis
+ImportCSV.py       CSV cleaning and reshaping into (country, year) frames
+plotGraphs.py      pivot tables and Matplotlib plots per topic
+src/               input datasets
+output/            merged data, pivot tables and sample plot
+execution_sample/  screenshots of a sample run
+```
 
-## Output:
-* Merged dataframe containing the 10 datasets will be inside /output/df_merged.csv
-* Merged dataframe with additionally added columns will be inside /output/df_export.csv
-* Pivot tables of the selected country and topic will be in /output/
-* Plots of the selected country and topic will be in /output/
+## Sample run
 
-## Documentation/Report:
-* The report is located in this repository along with the powerpoint presentation.
+![Sample run 1](execution_sample/execution_1.PNG)
+![Sample run 2](execution_sample/execution_2.PNG)
+![Sample run 3](execution_sample/execution_3.PNG)
+![Sample run 4](execution_sample/execution_4.PNG)
 
-## Additional files:
-* ImportCSV.py will import the datasets into dataframes
-* plotGraphs, previously named matplotlib_for_692_project, will create pivot tables and plot graphs
+Sample plot for the Philippines economy topic: [output/economy_philippines_grouped.png](output/economy_philippines_grouped.png)
